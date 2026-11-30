@@ -17,6 +17,21 @@
   .in-more{display:inline-flex;align-items:center;gap:7px;color:var(--gd);font-weight:700;font-size:15px;text-decoration:none}
   .in-more svg{width:16px;height:16px;transition:transform .15s}
   .in-more:hover svg{transform:translateX(3px)}
+  /* ===== สถิติแบบ banner ภาพเต็มจอ ===== */
+  .in-statsband{position:relative;width:100%;padding:76px 0;margin-top:8px;overflow:hidden;
+    background:#0c2e29 center/cover no-repeat; background-image:url('img/inst-wpbt-3.jpg')}
+  .in-statsband::before{content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(6,24,20,.70) 0%,rgba(6,24,20,.84) 100%)}
+  .in-statsband .wrap{position:relative;z-index:1}
+  .in-statsband .in-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0}
+  .in-statsband .in-stat{background:none;border:none;box-shadow:none;padding:6px 10px;text-align:center}
+  .in-statsband .in-stat .num{font-family:var(--head);font-weight:800;line-height:1;color:#fff;
+    font-size:clamp(42px,6vw,70px);text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .in-statsband .in-stat .cap{margin-top:12px;color:#e6f7f1;font-size:clamp(15px,1.5vw,18px);font-weight:600}
+  .in-statsband .sb-note{text-align:center;color:rgba(255,255,255,.72);font-style:italic;font-size:14px;margin:26px 0 0}
+  .in-statsband .sb-divider{width:1px;align-self:stretch;background:rgba(255,255,255,.18)}
+  @media(max-width:700px){.in-statsband{padding:48px 0}.in-statsband .in-stats{grid-template-columns:1fr;gap:6px}
+    .in-statsband .in-stat{padding:14px 10px}}
 </style>
 </head>
 <body>
@@ -46,13 +61,18 @@
       </div>
       <div class="pic" style="background-image:url('img/inst-about.jpg')"></div>
     </div>
+  </div>
+</section>
 
+<!-- ========== สถิติ · banner ภาพเต็มจอ ========== -->
+<section class="in-statsband">
+  <div class="wrap">
     <div class="in-stats">
       <div class="in-stat"><div class="num" data-to="120">0</div><div class="cap">โครงการทั้งหมด</div></div>
       <div class="in-stat"><div class="num" data-to="45">0</div><div class="cap">จังหวัดที่เข้าไปทำงาน</div></div>
       <div class="in-stat"><div class="num" data-to="20">0</div><div class="cap">ปีที่ดำเนินงาน</div></div>
     </div>
-    <p style="text-align:center;color:#8a938f;font-style:italic;margin-top:14px;font-size:14px">* ตัวเลขสถิติเป็นตัวอย่าง — รอข้อมูลจริงจากสถาบัน</p>
+    <p class="sb-note">* ตัวเลขสถิติเป็นตัวอย่าง — รอข้อมูลจริงจากสถาบัน</p>
   </div>
 </section>
 
