@@ -232,13 +232,9 @@
 
     <!-- ข่าวจัดซื้อจัดจ้าง -->
     <div class="ab-nblock">
-      <div class="chead"><h2>ข่าวจัดซื้อจัดจ้าง</h2><a class="ab-pill dark" href="about-news.html" style="padding:11px 26px">ดูทั้งหมด</a></div>
-      <div class="ab-plist">
-        <a class="ab-prow" href="about-news.html"><span class="info"><span class="ab-ptag">ประกาศประกวดราคา / TOR</span><span class="t">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's</span><span class="date">12 พ.ค. 2569</span></span><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="ab-prow" href="about-news.html"><span class="info"><span class="ab-ptag">ประกาศผู้ชนะการเสนอราคา / ข้อมูลสาระสำคัญสัญญา</span><span class="t">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's</span><span class="date">12 พ.ค. 2569</span></span><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="ab-prow" href="about-news.html"><span class="info"><span class="ab-ptag">แผนการจัดซื้อจัดจ้าง</span><span class="t">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's</span><span class="date">12 พ.ค. 2569</span></span><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="ab-prow" href="about-news.html"><span class="info"><span class="ab-ptag">ราคากลาง</span><span class="t">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's</span><span class="date">12 พ.ค. 2569</span></span><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      </div>
+      <div class="chead"><h2>ข่าวจัดซื้อจัดจ้าง</h2><a class="ab-pill dark" href="about-procurement.html" style="padding:11px 26px">ดูทั้งหมด</a></div>
+      <!-- ประกาศล่าสุด ดึงจาก procurement-data.js (เดียวกับหน้า about-procurement.html) -->
+      <div class="ab-plist" id="abProcList"></div>
     </div>
   </div>
 </section>
@@ -265,6 +261,25 @@
     },{threshold:.6});
     nums.forEach(function(n){ io.observe(n); });
   } else { nums.forEach(run); }
+})();
+</script>
+<script src="procurement-data.js"></script>
+<script>
+/* ข่าวจัดซื้อจัดจ้าง — โชว์ประกาศล่าสุด 4 รายการ จาก procurement-data.js (ตรงกับหน้า about-procurement.html) */
+(function(){
+  var box = document.getElementById('abProcList');
+  if (!box || !window.PROC_DATA) return;
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  box.innerHTML = window.procLatest(4).map(function(d){
+    var href = 'about-procurement.html?type=' + encodeURIComponent(d.t);
+    return '<a class="ab-prow" href="' + href + '">' +
+      '<span class="info">' +
+        '<span class="ab-ptag">' + esc(window.procTypeLabel(d.t)) + '</span>' +
+        '<span class="t">' + esc(d.title) + '</span>' +
+        '<span class="date">' + esc(d.date) + '</span>' +
+      '</span><span class="arw">' + ARROW + '</span></a>';
+  }).join('');
 })();
 </script>
 <script src="whatson-data.js"></script>
