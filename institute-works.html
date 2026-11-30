@@ -47,19 +47,11 @@
 </section>
 
 <div id="site-footer"></div>
+<script src="institute-works-data.js"></script>
 <script src="site.js"></script>
 <script>
-/* ผลงานของสถาบัน — 2 โครงการจริง + ตัวอย่าง (รอข้อมูลจริงจากสถาบัน) */
-var WORKS = [
-  {cat:'งานออกแบบสถาปัตยกรรม', title:'พระธาตุอริยสัจ 4', meta:'วัดป่าคอวัง อ.เมือง จ.น่าน', img:'img/inst-prathat-1.jpg', real:true},
-  {cat:'งานออกแบบสถาปัตยกรรมและศิลปกรรม', title:'พิพิธภัณฑ์ธรรมเจดีย์พระธรรมวิสุทธิมงคล', meta:'วัดป่าบ้านตาด จ.อุดรธานี', img:'img/inst-wpbt-2.jpg', real:true},
-  {cat:'งานออกแบบสถาปัตยกรรม', title:'อุโบสถร่วมสมัย (ตัวอย่าง)', meta:'รอข้อมูลจริงจากสถาบัน', img:'img/inst-prathat-2.jpg'},
-  {cat:'งานศิลปกรรม', title:'จิตรกรรมฝาผนังร่วมสมัย (ตัวอย่าง)', meta:'รอข้อมูลจริงจากสถาบัน', img:'img/inst-wpbt-4.jpg'},
-  {cat:'งานออกแบบสถาปัตยกรรม', title:'หอระฆังประยุกต์ (ตัวอย่าง)', meta:'รอข้อมูลจริงจากสถาบัน', img:'img/inst-prathat-3.jpg'},
-  {cat:'งานอนุรักษ์', title:'งานอนุรักษ์เจดีย์โบราณ (ตัวอย่าง)', meta:'รอข้อมูลจริงจากสถาบัน', img:'img/inst-wpbt-1.jpg'},
-  {cat:'งานศิลปกรรม', title:'งานประติมากรรมประดับอาคาร (ตัวอย่าง)', meta:'รอข้อมูลจริงจากสถาบัน', img:'img/inst-wpbt-5.jpg'},
-  {cat:'งานออกแบบสถาปัตยกรรมและศิลปกรรม', title:'ศาลาการเปรียญ (ตัวอย่าง)', meta:'รอข้อมูลจริงจากสถาบัน', img:'img/inst-wpbt-6.jpg'}
-];
+/* ผลงานของสถาบัน — ดึงจากคลังกลาง institute-works-data.js (ชุดเดียวกับหน้า institute.html) */
+var WORKS = window.INST_WORKS;
 
 (function(){
   var grid=document.getElementById('iwGrid'), filterBox=document.getElementById('iwFilter'), countEl=document.getElementById('iwCount');
@@ -74,7 +66,7 @@ var WORKS = [
     var list = WORKS.filter(function(w){ return active==='ทั้งหมด' || w.cat===active; });
     countEl.innerHTML = 'แสดง <b>'+list.length+'</b> ผลงาน';
     grid.innerHTML = list.map(function(w){
-      return '<a class="iw-card" href="#"><div class="ci" style="background-image:url(\''+w.img+'\')"></div>'+
+      return '<a class="iw-card" href="institute-work-detail.html?id='+encodeURIComponent(w.id)+'"><div class="ci" style="background-image:url(\''+w.cover+'\')"></div>'+
         '<div class="cb"><span class="ct-tag">'+w.cat+'</span><h3>'+w.title+'</h3><p>'+w.meta+'</p></div></a>';
     }).join('');
   }
