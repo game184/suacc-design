@@ -272,8 +272,9 @@
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   box.innerHTML = window.procLatest(4).map(function(d){
-    var href = 'about-procurement.html?type=' + encodeURIComponent(d.t);
-    return '<a class="ab-prow" href="' + href + '">' +
+    /* คลิกการ์ด = เปิดไฟล์เอกสารในแท็บใหม่ (เหมือนหน้า about-procurement.html) */
+    var href = d.file || 'docs/sample-procurement.pdf';
+    return '<a class="ab-prow" href="' + href + '" target="_blank" rel="noopener" aria-label="เปิดเอกสาร (แท็บใหม่)">' +
       '<span class="info">' +
         '<span class="ab-ptag">' + esc(window.procTypeLabel(d.t)) + '</span>' +
         '<span class="t">' + esc(d.title) + '</span>' +
